@@ -3,6 +3,15 @@ import pygame
 pygame.init()
 LARGURA = 1000
 ALTURA = 600
+relogio = pygame.time.Clock()
+
+nuvens = [
+    [150 , 100, 1],
+    [450, 180, 2],
+    [750, 80, 1],
+    [950, 80, 1]
+]    
+
 
 tela = pygame.display.set_mode((LARGURA, ALTURA))
 pygame.display.set_caption("Dragon Hunter")
