@@ -19,16 +19,35 @@ pygame.display.set_caption("Dragon Hunter")
 rodando = True
 
 while rodando:
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
+
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
             rodando = False
 
-    tela.fill((100, 180, 225))
-    pygame.draw.rect(tela, (255, 255, 255, 100), (200, 150, 100, 100))
+    # Fundo do jogo
+    tela.fill((100, 180, 255))
+
+    # Movimentação das nuvens
+    for nuvem in nuvens:
+        nuvem[0] -= nuvem[2]
+
+        # Se a nuvem sair da tela, ela reaparece à direita
+        if nuvem[0] < -120:
+            nuvem[0] = LARGURA
+
+        # Desenhando a nuvem
+        x = nuvem[0]
+        y = nuvem[1]
+
+        pygame.draw.rect(tela, (255, 255, 255), (x, y, 60, 25))
+        pygame.draw.rect(tela, (255, 255, 255), (x + 15, y - 15, 35, 25))
+        pygame.draw.rect(tela, (255, 255, 255), (x + 40, y, 40, 25))
+
+    # Atualização da tela
     pygame.display.flip()
 
-
-    pygame.display.update()
+    # Limite de 60 atualizações por segundo
+    relogio.tick(60)
 
 pygame.quit()
 
