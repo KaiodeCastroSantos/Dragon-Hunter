@@ -12,11 +12,36 @@ nuvens = [
     [950, 80, 1]
 ]    
 
+personagem_x = 100
+personagem_y = 300
+velocidade = 1
+
 
 tela = pygame.display.set_mode((LARGURA, ALTURA))
 pygame.display.set_caption("Dragon Hunter")
 
 rodando = True
+while rodando:
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            rodando = False
+
+    tela.fill((100, 180, 255))
+
+    teclas = pygame.key.get_pressed()
+
+    if teclas[pygame.K_RIGHT]:
+        personagem_x = personagem_x + velocidade
+    if teclas[pygame.K_LEFT]:
+        personagem_x = personagem_x - velocidade
+    if teclas[pygame.K_UP]:
+        personagem_y = personagem_y - velocidade
+    if teclas[pygame.K_DOWN]:
+        personagem_y = personagem_y + velocidade
+
+    pygame.draw.rect(tela, (255, 0, 0), (personagem_x, personagem_y, 50, 80))
+
+    pygame.display.flip()
 
 while rodando:
 
