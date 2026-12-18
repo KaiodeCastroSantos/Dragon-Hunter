@@ -39,15 +39,10 @@ while rodando:
     if teclas[pygame.K_DOWN]:
         personagem_y = personagem_y + velocidade
 
-    pygame.draw.rect(tela, (255, 0, 0), (personagem_x, personagem_y, 50, 80))
+    
 
-    pygame.display.flip()
+  
 
-while rodando:
-
-    for evento in pygame.event.get():
-        if evento.type == pygame.QUIT:
-            rodando = False
 
     # Fundo do jogo
     tela.fill((100, 180, 255))
@@ -67,6 +62,7 @@ while rodando:
         pygame.draw.rect(tela, (255, 255, 255), (x, y, 60, 25))
         pygame.draw.rect(tela, (255, 255, 255), (x + 15, y - 15, 35, 25))
         pygame.draw.rect(tela, (255, 255, 255), (x + 40, y, 40, 25))
+        pygame.draw.rect(tela, (255, 0, 0), (personagem_x, personagem_y, 50, 80))
 
     # Atualização da tela
     pygame.display.flip()
