@@ -21,12 +21,14 @@ tela = pygame.display.set_mode((LARGURA, ALTURA))
 pygame.display.set_caption("Dragon Hunter")
 
 rodando = True
+estado_de_jogo = "menu"
+fonte_titulo = pygame.font.SysFont("arial", 60)
+titulo = fonte_titulo.render("Dragon Hunter", True, (255, 255, 255))
+
 while rodando:
     for evento in pygame.event.get():
         if evento.type == pygame.QUIT:
             rodando = False
-
-    tela.fill((100, 180, 255))
 
     teclas = pygame.key.get_pressed()
 
@@ -46,6 +48,9 @@ while rodando:
 
     # Fundo do jogo
     tela.fill((100, 180, 255))
+    if estado_de_jogo == "menu":
+            tela.blit(titulo, (250, 150))
+    
 
     # Movimentação das nuvens
     for nuvem in nuvens:
